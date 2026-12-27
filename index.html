@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>LibreWrite</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; style-src 'unsafe-inline'">
+<style>
+:root{--bg:#e8eaf0;--ui:#fff;--fg:#1d2233;--ac:#4f46e5}.dark{--bg:#14161d;--ui:#21242f;--fg:#e6e8f0;--ac:#8b85ff}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:13px system-ui}
+header,footer{background:var(--ui);padding:6px 10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;border-block:2px solid var(--ac)}
+button,select,input{background:var(--ui);color:var(--fg);border:1px solid #8884;border-radius:5px;padding:4px 8px}
+input[type=number]{width:52px}main{flex:1;display:flex;min-height:0}
+nav{width:190px;padding:10px;background:var(--ui);overflow:auto}nav div{cursor:pointer;padding:3px}
+#desk{flex:1;overflow:auto;padding:24px}#sheet{position:relative;margin:auto}#pages{position:absolute;inset:0}
+.page{position:absolute;width:100%;background:#fff;color:#555;box-shadow:0 2px 12px #0003;text-align:center}.page span{position:absolute;left:0;right:0}
+#ed{position:relative;box-sizing:border-box;width:100%;color:#000;font:16px Arial;outline:0;overflow-wrap:break-word}
+#ed p,#ed h1,#ed h2,#ed h3,#ed ul,#ed ol,#ed table,#ed>div{margin:0 0 8px}#ed img{max-width:100%}
+table{border-collapse:collapse;width:100%;table-layout:fixed}td{border:1px solid #000;padding:4px}
+.pb{border-top:1px dashed #99a;height:1px}
+@media print{header,footer,nav,#pages{display:none!important}body,main,#desk{display:block;height:auto;overflow:visible;padding:0;background:#fff}
+#sheet{width:auto!important;height:auto!important;zoom:1!important}#ed{padding:0!important;min-height:0!important}#ed>*{margin-top:0!important}.pb{border:0;height:0;break-after:page}}
+</style><style id="ps"></style>
+<header>
+<button data-a="new">New</button><button data-a="open">Open</button><button data-a="save">Save</button><button data-a="docx">Export DOCX</button><button data-a="pdf">PDF</button><button data-a="print">Print</button>
+<button data-c="undo" title="Undo">↶</button><button data-c="redo" title="Redo">↷</button>
+<select id="style"><option value="P">Normal</option><option value="H1">Heading 1</option><option value="H2">Heading 2</option><option value="H3">Heading 3</option></select>
+<select id="font"><option>Arial</option><option>Times New Roman</option><option>Courier New</option><option>Calibri</option><option>Georgia</option></select>
+<input id="size" type="number" value="12" min="6" max="96" title="Font size (pt)">
+<button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button><input id="color" type="color" title="Text colour">
+<button data-c="justifyLeft">Left</button><button data-c="justifyCenter">Center</button><button data-c="justifyRight">Right</button><button data-c="justifyFull">Justify</button>
+<button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button>
+<button data-a="table">Table</button><input id="rows" type="number" value="3" min="1" title="Rows">×<input id="cols" type="number" value="3" min="1" title="Columns">
+<button data-a="image">Image</button><input id="file" type="file" accept="image/png,image/jpeg,image/gif" hidden><button data-a="break">Page break</button>
+<input id="find" placeholder="Find"><input id="rep" placeholder="Replace"><button data-a="find">Next</button><button data-a="replace">Replace</button><button data-a="all">All</button>
+<input id="header" placeholder="Header"><input id="footer" placeholder="Footer"><label><input id="numbers" type="checkbox" checked>Page #</label>
+Margin mm<input id="margin" type="number" value="25" min="5" max="60"><select id="orientation"><option>portrait</option><option>landscape</option></select>
+<button data-a="dark">Light/Dark</button></header>
+<main><nav><b>Headings</b><div id="outline"></div></nav><div id="desk"><div id="sheet"><div id="pages"></div><div id="ed" contenteditable></div></div></div></main>
+<footer><span id="count"></span><span id="msg" style="flex:1"></span>Zoom<input id="zoom" type="range" min="50" max="200" value="100"></footer>
+<script src="app.js"></script>
