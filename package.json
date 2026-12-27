@@ -1,0 +1,6 @@
+{"name":"librewrite","version":"0.1.0","description":"Offline Linux word processor with DOCX and PDF export","main":"main.js","license":"MIT",
+"author":{"name":"LibreWrite contributors","email":"maintainer@example.com"},"homepage":"https://example.com/librewrite",
+"scripts":{"start":"electron .","test":"node test.js","dist":"electron-builder --linux AppImage deb --publish never"},
+"dependencies":{"docx":"9.5.1","mammoth":"1.9.1"},
+"devDependencies":{"electron":"33.2.1","electron-builder":"25.1.8"},
+"build":{"appId":"org.librewrite.app","productName":"LibreWrite","files":["*.js","index.html","package.json"],"linux":{"category":"Office"}}}
